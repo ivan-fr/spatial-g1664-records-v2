@@ -41,7 +41,7 @@ on the maximum number of real embeddings of minimally rigid graphs in $\mathbb{R
 
 A fundamental open problem in discrete and algebraic rigidity theory is to determine the maximum number of real realizations (modulo rigid motions $SE(3)$) of a minimally rigid (Maxwell-count, $|E| = 3|V| - 6$) graph $G = (V, E)$ in $\mathbb{R}^3$. Over $\mathbb{C}$, the generic complex embedding count $c_3(G)$ was tabulated for all small minimally rigid graphs by Grasegger, Koutschan, and Tsigaridas~\cite{GKT2020}, while lower bounds on real embeddings of minimally rigid spatial graphs have been progressively pushed via fan-gluing constructions along rigid subgraphs ($K_3$ or $K_4$)~\cite{BELT2020,Grasegger2025}.
 
-In particular, Bartzos, Emiris, Legersk\'y, and Tsigaridas~\cite{BELT2020} established the $K_4$-fan construction on 9-vertex graphs yielding $\Omega(132^{|V|/5}) = \Omega(2.65532^{|V|})$. Recently, formal computer-assisted constructions achieved 288 real embeddings on the 9-vertex graph $G_{160}$ ($144$ per $K_4$, raising the base to $144^{1/5} \approx 2.70192$)~\cite{BesevicG160} and 780 real embeddings on the 10-vertex, 24-edge graph $G_{1664}$ ($390$ per $K_4$, raising the base to $390^{1/6} \approx 2.70299$)~\cite{BesevicG1664v1}.
+In particular, Bartzos, Emiris, Legersk\'y, and Tsigaridas~\cite{BELT2020} established the $K_3$-fan construction on the 8-vertex graph $G_{160}$ with 132 real $SE(3)$ embeddings yielding $\Omega(132^{|V|/5}) = \Omega(2.65532^{|V|})$. Recently, formal computer-assisted constructions achieved 144 real $SE(3)$ embeddings on the 8-vertex graph $G_{160}$ (raising the base to $144^{1/5} \approx 2.70192$)~\cite{BesevicG160} and 780 real $SE(3)$ embeddings on the 10-vertex, 24-edge graph $G_{1664}$ (390 per $K_4$ orientation, raising the base to $390^{1/6} \approx 2.70299$)~\cite{BesevicG1664v1}.
 
 In this paper we surpass the 780 real-embedding record on $G_{1664}$, constructing an explicit exact small-integer witness ($Q = 2000$) with \textbf{792} pairwise distinct minimally infinitesimally rigid real embeddings modulo $SE(3)$ (\textbf{396} per $K_4$ orientation), pushing the proven asymptotic spatial lower bound to $\Omega(396^{|V|/6}) = \Omega(2.70987^{|V|})$. Table~\ref{tab:records} summarizes the progression of proven asymptotic spatial lower bounds.
 
@@ -49,14 +49,14 @@ In this paper we surpass the 780 real-embedding record on $G_{1664}$, constructi
 \centering
 \caption{Progression of proven asymptotic lower bounds on real $SE(3)$-embeddings of minimally rigid graphs in $\mathbb{R}^3$.}
 \label{tab:records}
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccccc}
 \toprule
-Construction & $|V_0|$ & $c_3(G)$ & Real $SE(3)$ & Per $K_4$ & Growth base \\
+Construction & $|V_0|$ & Base & $c_3(G)$ & Real $SE(3)$ & Fan factor & Growth base \\
 \midrule
-Bartzos et al.~\cite{BELT2020} & 9 & 160 & 264 & 132 & $132^{1/5} \approx 2.65533$ \\
-$G_{160}$ record~\cite{BesevicG160} & 9 & 160 & 288 & 144 & $144^{1/5} \approx 2.70192$ \\
-$G_{1664}$ v1~\cite{BesevicG1664v1} & 10 & 1664 & 780 & 390 & $390^{1/6} \approx 2.70299$ \\
-\textbf{$G_{1664}$ v2 (this work)} & \textbf{10} & \textbf{1664} & \textbf{792} & \textbf{396} & $\mathbf{396^{1/6} \approx 2.70987}$ \\
+Bartzos et al.~\cite{BELT2020} & 8 & $K_3$ & 160 & 132 & 132 & $132^{1/5} \approx 2.65533$ \\
+$G_{160}$ record~\cite{BesevicG160} & 8 & $K_3$ & 160 & 144 & 144 & $144^{1/5} \approx 2.70192$ \\
+$G_{1664}$ v1~\cite{BesevicG1664v1} & 10 & $K_4$ & 1664 & 780 & 390 & $390^{1/6} \approx 2.70299$ \\
+\textbf{$G_{1664}$ v2 (this work)} & \textbf{10} & $\mathbf{K_4}$ & \textbf{1664} & \textbf{792} & \textbf{396} & $\mathbf{396^{1/6} \approx 2.70987}$ \\
 \bottomrule
 \end{tabular}
 \end{table}

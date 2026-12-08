@@ -14,12 +14,12 @@ We exhibit an exact small-integer ($Q = 2000$) spatial bar-and-joint witness for
 - **$2 \cdot 396^k$** pairwise distinct minimally infinitesimally rigid $SE(3)$-normalized real embeddings for the $(6k+4)$-vertex, $(18k+6)$-edge $K_4$-fan family $\mathrm{Fan}_{1664}(k)$, establishing a new world-record asymptotic spatial lower bound:
   $$\Omega\bigl(396^{|V|/6}\bigr) = \Omega\bigl(2.70987^{|V|}\bigr).$$
 
-| Construction | $\|V_0\|$ | $c_3(G)$ | Real $SE(3)$ | Per $K_4$ | Asymptotic Base |
-|---|---:|---:|---:|---:|---:|
-| Bartzos et al. (2020) | 9 | 160 | 264 | 132 | $132^{1/5} \approx 2.65533$ |
-| $G_{160}$ ([Zenodo 10.5281/zenodo.24747112](https://doi.org/10.5281/zenodo.24747112)) | 9 | 160 | 288 | 144 | $144^{1/5} \approx 2.70192$ |
-| $G_{1664}$ v1 ([Zenodo 10.5281/zenodo.24760365](https://doi.org/10.5281/zenodo.24760365)) | 10 | 1664 | 780 | 390 | $390^{1/6} \approx 2.70299$ |
-| **$G_{1664}$ v2 (this repo)** | **10** | **1664** | **792** | **396** | **$396^{1/6} \approx 2.70987$** |
+| Construction | $\|V_0\|$ | Base | $c_3(G)$ | Real $SE(3)$ | Fan Factor | Asymptotic Base |
+|---|---:|---|---:|---:|---:|---:|
+| Bartzos et al. (2018–2022) | 8 | $K_3$ | 160 | 132 | 132 | $132^{1/5} \approx 2.65532$ |
+| $G_{160}$ ([Zenodo 10.5281/zenodo.24747112](https://doi.org/10.5281/zenodo.24747112)) | 8 | $K_3$ | 160 | 144 | 144 | $144^{1/5} \approx 2.70192$ |
+| $G_{1664}$ v1 ([Zenodo 10.5281/zenodo.24760365](https://doi.org/10.5281/zenodo.24760365)) | 10 | $K_4$ | 1664 | 780 | 390 | $390^{1/6} \approx 2.70299$ |
+| **$G_{1664}$ v2 (this repo)** | **10** | **$K_4$** | **1664** | **792** | **396** | **$396^{1/6} \approx 2.70987$** |
 
 ---
 
