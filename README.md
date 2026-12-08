@@ -2,10 +2,11 @@
 
 [![CI](https://github.com/ivan-fr/spatial-g1664-records-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan-fr/spatial-g1664-records-v2/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24970812.svg)](https://doi.org/10.5281/zenodo.24970812)
+[![HexagonMath](https://img.shields.io/badge/HexagonMath-2612.00798-purple.svg)](https://hexagonmath.org/2612.00798)
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-blue.svg)](paper/main.pdf)
 
 **Author:** Ivan Besevic (Independent Researcher, ORCID: [0009-0004-4124-1465](https://orcid.org/0009-0004-4124-1465))  
-**Archive & Preprint:** Zenodo [`10.5281/zenodo.24970812`](https://zenodo.org/records/24970812) (Concept DOI [`10.5281/zenodo.24970811`](https://doi.org/10.5281/zenodo.24970811)) | [paper/main.pdf](paper/main.pdf)  
+**Archive & Preprint:** Zenodo [`10.5281/zenodo.24970812`](https://zenodo.org/records/24970812) (Concept DOI [`10.5281/zenodo.24970811`](https://doi.org/10.5281/zenodo.24970811)) | HexagonMath [`hexagon:2612.00798`](https://hexagonmath.org/2612.00798) | [paper/main.pdf](paper/main.pdf)  
 **Assisted by:** Google Gemini Neon
 
 ---
