@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this witness, Lean 4 formalization, or preprint, please cite it as below."
+title: "792 Minimally Infinitesimally Rigid Real Embeddings of G_1664 in R^3 and a Formally Verified Omega(2.70987^|V|) Spatial Lower Bound"
+type: software
+authors:
+  - family-names: "Besevic"
+    given-names: "Ivan"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0004-4124-1465"
+repository-code: "https://github.com/ivan-fr/spatial-g1664-records-v2"
+license: MIT
+keywords:
+  - rigidity theory
+  - spatial realizations
+  - minimally rigid graphs
+  - Lean 4
+  - Krawczyk certification
+  - formal verification

@@ -1,0 +1,66 @@
+name: Verify Spatial G1664 v2 (Lean 4.36.0 + 310-digit mpmath + Paper)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify SHA-256 witness integrity
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install mpmath
+      - run: python3 scripts/verify_310digits.py
+
+  verify-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Fetch Mathlib cache & build SpatialG1664V2
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build
+      - name: Audit axioms and forbidden tokens
+        working-directory: lean
+        run: |
+          ! grep -rnE "\bsorry\b|\badmit\b|\baxiom\b|native_decide" SpatialG1664V2* CheckAxioms.lean
+          lake env lean CheckAxioms.lean | tee axioms_out.txt
+          grep -q "SpatialG1664V2.se3_fixing_base_is_id" axioms_out.txt
+          grep -q "SpatialG1664V2.g1664_has_396_posK4_minimally_rigid_embeddings" axioms_out.txt
+          grep -q "SpatialG1664V2.g1664_has_792_minimally_rigid_embeddings" axioms_out.txt
+          grep -q "SpatialG1664V2.fan_g1664_asymptotic_lower_bound" axioms_out.txt
+          grep -q "SpatialG1664V2.asymptotic_growth_rate_record" axioms_out.txt
+          ! grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axioms_out.txt
+
+  build-paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pure 7-bit ASCII LaTeX source
+        run: |
+          python3 -c '
+          data = open("paper/main.tex", "rb").read()
+          bad = [b for b in data if b >= 128]
+          assert not bad, f"Found {len(bad)} non-ASCII bytes in paper/main.tex!"
+          print("[OK] paper/main.tex is pure 7-bit ASCII.")
+          '
+      - name: Install Tectonic and build paper/main.pdf
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          ./tectonic paper/main.tex
+      - name: Upload paper PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: paper/main.pdf

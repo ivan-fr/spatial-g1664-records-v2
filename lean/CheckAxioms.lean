@@ -1,0 +1,7 @@
+import SpatialG1664V2
+
+#print axioms SpatialG1664V2.se3_fixing_base_is_id
+#print axioms SpatialG1664V2.g1664_has_396_posK4_minimally_rigid_embeddings
+#print axioms SpatialG1664V2.g1664_has_792_minimally_rigid_embeddings
+#print axioms SpatialG1664V2.fan_g1664_asymptotic_lower_bound
+#print axioms SpatialG1664V2.asymptotic_growth_rate_record

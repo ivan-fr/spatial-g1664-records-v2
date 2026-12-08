@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{792 Minimally Infinitesimally Rigid Real Embeddings of $G_{1664}$ in $\mathbb{R}^3$ and a Formally Verified $\Omega(2.70987^{|V|})$ Spatial Lower Bound}
+\author{Ivan Besevic\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0004-4124-1465}{0009-0004-4124-1465}. Email: \texttt{b.ivan.fr@gmail.com}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an exact small-integer spatial bar-and-joint framework for the 10-vertex, 24-edge minimally rigid spatial graph $G_{1664}$ (canonical graph encoding \texttt{4894450217603}, complex embedding count $c_3(G_{1664}) = 1664$) that admits at least \textbf{792} pairwise distinct, minimally infinitesimally rigid real embeddings in $\mathbb{R}^3$ modulo $SE(3)$ (\textbf{396} per orientation of its $K_4$ base, or $47.60\%$ of the complex bound). This strictly improves the previous world record of 780 real embeddings ($390$ per $K_4$) on $G_{1664}$. Gluing $k$ copies along their shared rigid base tetrahedron $K_4$ yields a $(6k+4)$-vertex, $(18k+6)$-edge minimally rigid spatial graph family $\mathrm{Fan}_{1664}(k)$ with at least $2 \cdot 396^k$ pairwise distinct minimally infinitesimally rigid $SE(3)$-normalized real embeddings, establishing a new world-record asymptotic lower bound
+\[
+  \Omega\bigl(396^{|V|/6}\bigr) = \Omega\bigl(2.70987^{|V|}\bigr)
+\]
+on the maximum number of real embeddings of minimally rigid graphs in $\mathbb{R}^3$, strictly improving all prior bounds ($132^{1/5} \approx 2.65533$, $144^{1/5} \approx 2.70192$, and $390^{1/6} \approx 2.70299$). Every claim---including the $SE(3)$ base normalization, existence and strict pairwise separation of all 792 real embeddings, minimal infinitesimal rigidity (both infinitesimal rigidity and surjectivity of the rigidity map) of every embedding of $G_{1664}$ and $\mathrm{Fan}_{1664}(k)$, and strict separation of asymptotic growth bases---is unconditionally proved in pure-kernel Lean~4.36.0 using exact integer quadratic Krawczyk certificates with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. Independent 320-digit arbitrary-precision verification confirms all 396 positive-$K_4$ roots to relative edge-length residual below $10^{-320}$.
+\end{abstract}
+
+\section{Introduction}
+
+A fundamental open problem in discrete and algebraic rigidity theory is to determine the maximum number of real realizations (modulo rigid motions $SE(3)$) of a minimally rigid (Maxwell-count, $|E| = 3|V| - 6$) graph $G = (V, E)$ in $\mathbb{R}^3$. Over $\mathbb{C}$, the generic complex embedding count $c_3(G)$ was tabulated for all small minimally rigid graphs by Grasegger, Koutschan, and Tsigaridas~\cite{GKT2020}, while lower bounds on real embeddings of minimally rigid spatial graphs have been progressively pushed via fan-gluing constructions along rigid subgraphs ($K_3$ or $K_4$)~\cite{BELT2020,Grasegger2025}.
+
+In particular, Bartzos, Emiris, Legersk\'y, and Tsigaridas~\cite{BELT2020} established the $K_4$-fan construction on 9-vertex graphs yielding $\Omega(132^{|V|/5}) = \Omega(2.65532^{|V|})$. Recently, formal computer-assisted constructions achieved 288 real embeddings on the 9-vertex graph $G_{160}$ ($144$ per $K_4$, raising the base to $144^{1/5} \approx 2.70192$)~\cite{BesevicG160} and 780 real embeddings on the 10-vertex, 24-edge graph $G_{1664}$ ($390$ per $K_4$, raising the base to $390^{1/6} \approx 2.70299$)~\cite{BesevicG1664v1}.
+
+In this paper we surpass the 780 real-embedding record on $G_{1664}$, constructing an explicit exact small-integer witness ($Q = 2000$) with \textbf{792} pairwise distinct minimally infinitesimally rigid real embeddings modulo $SE(3)$ (\textbf{396} per $K_4$ orientation), pushing the proven asymptotic spatial lower bound to $\Omega(396^{|V|/6}) = \Omega(2.70987^{|V|})$. Table~\ref{tab:records} summarizes the progression of proven asymptotic spatial lower bounds.
+
+\begin{table}[ht]
+\centering
+\caption{Progression of proven asymptotic lower bounds on real $SE(3)$-embeddings of minimally rigid graphs in $\mathbb{R}^3$.}
+\label{tab:records}
+\begin{tabular}{lccccc}
+\toprule
+Construction & $|V_0|$ & $c_3(G)$ & Real $SE(3)$ & Per $K_4$ & Growth base \\
+\midrule
+Bartzos et al.~\cite{BELT2020} & 9 & 160 & 264 & 132 & $132^{1/5} \approx 2.65533$ \\
+$G_{160}$ record~\cite{BesevicG160} & 9 & 160 & 288 & 144 & $144^{1/5} \approx 2.70192$ \\
+$G_{1664}$ v1~\cite{BesevicG1664v1} & 10 & 1664 & 780 & 390 & $390^{1/6} \approx 2.70299$ \\
+\textbf{$G_{1664}$ v2 (this work)} & \textbf{10} & \textbf{1664} & \textbf{792} & \textbf{396} & $\mathbf{396^{1/6} \approx 2.70987}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Spatial Graph \texorpdfstring{$G_{1664}$}{G1664} and Exact Integer Witness}
+
+The graph $G_{1664} = (V, E)$ has $|V| = 10$ vertices $\{0, 1, \dots, 9\}$ and $|E| = 24 = 3|V| - 6$ edges, corresponding to the canonical upper-triangular adjacency bitmask \texttt{4894450217603} in~\cite{GKT2020} (verified isomorphic under the vertex bijection $[3,4,5,8,0,1,2,6,7,9]$). Vertices $\{0,1,2,3\}$ span a complete base tetrahedron $K_4$, and the remaining 18 edges connect the 6 free vertices $\{4,5,6,7,8,9\}$ as listed in Table~\ref{tab:witness}.
+
+To quotient out proper rigid motions $SE(3)$, we fix the base triangle $(p_0, p_1, p_2)$ in the plane $z = 0$ and place the fourth base vertex $p_3$ at exact integer coordinates with positive $z$-coordinate ($z_3 = +316$):
+\begin{align*}
+  p_0 &= (0,\; 0,\; 0), &
+  p_1 &= (407,\; 0,\; 0), \\
+  p_2 &= (244,\; 2000,\; 0), &
+  p_3 &= (137,\; 337,\; 316).
+\end{align*}
+The 6 squared edge lengths of the base tetrahedron are exact positive integers determined by these coordinates, and all 24 exact integer squared edge lengths $\ell_e^2 \in [27503, 12217812]$ are given in Table~\ref{tab:witness}. Global reflection across the $z = 0$ plane fixes $(p_0, p_1, p_2)$, preserves all 24 edge lengths, and sends $p_3 = (137, 337, +316)$ to $(137, 337, -316)$; thus every positive-$K_4$ realization yields an $SE(3)$-inequivalent mirror realization, doubling 396 fixed-$K_4$ embeddings to 792 $SE(3)$-distinct embeddings.
+
+\begin{table}[ht]
+\centering
+\caption{All 24 edges and exact positive integer squared edge lengths $\ell_e^2$ of our $Q = 2000$ witness for $G_{1664}$ (\texttt{code = 4894450217603}). Edges 0--5 form the $K_4$ base; edges 6--23 are the 18 free edges.}
+\label{tab:witness}
+\begin{tabular}{rrrcrrr}
+\toprule
+Idx & Edge $(u,v)$ & $\ell_e^2$ & \hspace{1em} & Idx & Edge $(u,v)$ & $\ell_e^2$ \\
+\midrule
+0  & $(0,1)$ & $165{,}649$    && 12 & $(0,7)$ & $7{,}925{,}135$ \\
+1  & $(0,2)$ & $4{,}059{,}536$ && 13 & $(2,7)$ & $12{,}217{,}812$ \\
+2  & $(1,2)$ & $4{,}026{,}569$ && 14 & $(4,8)$ & $901{,}394$ \\
+3  & $(0,3)$ & $232{,}194$    && 15 & $(5,8)$ & $747{,}736$ \\
+4  & $(1,3)$ & $286{,}325$    && 16 & $(6,8)$ & $688{,}649$ \\
+5  & $(2,3)$ & $2{,}876{,}874$ && 17 & $(0,8)$ & $740{,}436$ \\
+6  & $(4,5)$ & $209{,}816$    && 18 & $(1,8)$ & $743{,}447$ \\
+7  & $(4,6)$ & $75{,}684$     && 19 & $(4,3)$ & $352{,}376$ \\
+8  & $(5,1)$ & $181{,}081$    && 20 & $(4,9)$ & $27{,}503$ \\
+9  & $(6,2)$ & $3{,}990{,}639$ && 21 & $(5,9)$ & $177{,}831$ \\
+10 & $(5,7)$ & $7{,}958{,}974$ && 22 & $(6,9)$ & $50{,}628$ \\
+11 & $(6,7)$ & $7{,}733{,}729$ && 23 & $(7,9)$ & $7{,}716{,}778$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discovery Methodology and Exact Integer Snapping}
+
+Starting from the parameter space $\mathbb{R}^{24}$ spanned by all 18 free edge lengths and 6 non-trivial coordinates of the $K_4$ base tetrahedron, we combined complex monodromy root harvesting with constrained full-24-parameter Dietmaier complex-conjugate pair pulling~\cite{Dietmaier1998}. Because the edge lengths span a wide dynamic range, parameterizing updates isotropically in edge lengths $\ell_e$ (rather than squared lengths $\ell_e^2$) together with exact implicit-function-theorem separation gradients for nearby real root pairs enabled dual quadratic-program cone projection that systematically pulled additional complex conjugate pairs across the real discriminant locus without collapsing any existing real roots. Subsequent chamber inflation maximized the minimum fold-wall distance in $\mathbb{R}^{24}$, enabling lossless rounding to the exact small-integer $Q = 2000$ witness in Table~\ref{tab:witness} while preserving all 396 fixed-$K_4$ real embeddings.
+
+\section{Main Theorems and Pure-Kernel Lean 4.36.0 Formalization}
+
+For each of the 396 positive-$K_4$ embeddings $x^* \in \mathbb{R}^{18}$ (encoding the 3D coordinates of free vertices $\{4,5,6,7,8,9\}$), let $F : \mathbb{R}^{18} \to \mathbb{R}^{18}$ denote the 18 free-edge squared-distance residuals and $DF(x) \in \mathbb{R}^{18 \times 18}$ its exact Jacobian. Because $F$ is purely quadratic, the exact midpoint identity
+\[
+  F(x) - F(y) = DF\!\left(\frac{x+y}{2}\right)(x - y)
+\]
+holds algebraically for all $x, y \in \mathbb{R}^{18}$, and every row of $DF(z) - DF(c)$ satisfies the exact Lipschitz bound $\| (DF(z) - DF(c)) v \|_\infty \le 24 \|z - c\|_\infty \|v\|_\infty$.
+
+Each embedding is certified by exact dyadic integers $(c_{\mathrm{int}}, A_{\mathrm{int}})$ representing midpoint $c = c_{\mathrm{int}} / 2^{48}$, approximate inverse Jacobian $A = A_{\mathrm{int}} / 2^{24}$, and radius $r = 2^{-28}$. A pure-kernel integer predicate \texttt{checkCert cInt aRows = true} verifies
+\[
+  \| A F(c) \|_\infty \le \frac{r}{2}
+  \qquad\text{and}\qquad
+  \| I - A \cdot DF(c) \|_\infty + 24 \|A\|_\infty r \le \frac{1}{2}.
+\]
+By \texttt{ContractingWith.exists\_fixedPoint'} in Mathlib, this guarantees a unique exact root $x^* \in \overline{B}_\infty(c, r)$ satisfying $F(x^*) = 0$ and $\ker DF(x^*) = \{0\}$. Injectivity of $DF(x^*)$ implies both infinitesimal rigidity and surjectivity of the rigidity map on all 24 edges of $G_{1664}$ (minimal infinitesimal rigidity).
+
+To certify pairwise distinctness in $O(N)$ kernel steps, the 396 certificates are sorted strictly by coordinate 0 (the $x$-coordinate of vertex 4), where the minimum adjacent scaled gap is $345{,}382{,}402{,}137 > 164{,}691 \cdot (2 r \cdot 2^{48})$. The 396 certificates are partitioned into 12 parallel Lean modules (\texttt{Certs01.lean}--\texttt{Certs12.lean}, 33 roots each) for fast, low-memory verification.
+
+\begin{theorem}[Formalized in \texttt{SpatialG1664V2}]
+\label{thm:main}
+Let $G_{1664}$ be equipped with the exact integer squared edge lengths $\ell_e^2$ of Table~\ref{tab:witness}. Then:
+\begin{enumerate}
+  \item (\texttt{SpatialG1664V2.se3\_fixing\_base\_is\_id}) Any proper rigid motion $(R, v) \in SE(3)$ fixing the base triangle $(p_0, p_1, p_2)$ is the identity on $\mathbb{R}^3$.
+  \item (\texttt{SpatialG1664V2.g1664\_has\_396\_posK4\_minimally\_rigid\_embeddings} and \\ \texttt{SpatialG1664V2.g1664\_has\_792\_minimally\_rigid\_embeddings}) $G_{1664}$ admits at least 396 pairwise distinct positively oriented $K_4$-fixed real embeddings and at least \textbf{792} pairwise distinct $SE(3)$-normalized real embeddings in $\mathbb{R}^3$, every one of which is minimally infinitesimally rigid.
+  \item (\texttt{SpatialG1664V2.fan\_g1664\_asymptotic\_lower\_bound}) For every $k \in \mathbb{N}$, the $K_4$-fan graph $\mathrm{Fan}_{1664}(k)$ has $|V| = 6k + 4$ vertices, $|E| = 18k + 6 = 3|V| - 6$ edges, and at least $2 \cdot 396^k$ pairwise distinct $SE(3)$-normalized real embeddings in $\mathbb{R}^3$, every one minimally infinitesimally rigid (in particular, deleting any single edge creates a strictly non-trivial infinitesimal flex).
+  \item (\texttt{SpatialG1664V2.asymptotic\_growth\_rate\_record}) The asymptotic growth base satisfies
+  \[
+    132^{1/5} < 2.65533, \quad
+    144^{1/5} < 2.70193, \quad
+    390^{1/6} < 2.70299 < 2.70987 < 396^{1/6},
+  \]
+  strictly improving all prior spatial lower bounds: $132^{1/5} < 144^{1/5} < 390^{1/6} < 396^{1/6}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Independent Verification Summary}
+
+All formal proofs compile cleanly in Lean~4.36.0 on GitHub Actions CI (\url{https://github.com/ivan-fr/spatial-g1664-records-v2}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}. In addition, our standalone arbitrary-precision Python verifier (\texttt{scripts/verify\_310digits.py}) independently verifies the SHA-256 digest of \texttt{witness\_g1664\_396.json}, exact graph isomorphism to \texttt{4894450217603}, all 396 exact integer Krawczyk bounds ($\max \|AF(c)\|_\infty / r = 4.77 \times 10^{-7}$, $\max \kappa = 1.98 \times 10^{-3} \ll 0.5$), and refines every root to 320 decimal digits with:
+\begin{itemize}
+  \item maximum relative squared-edge residual $9.82 \times 10^{-321} < 10^{-280}$,
+  \item minimum reduced Jacobian determinant $\min |\det DF(x^*)| = 5.08 \times 10^{51} > 0$,
+  \item minimum pairwise $\ell_2$ separation $4.547$ in $\mathbb{R}^{18}$.
+\end{itemize}
+
+\section*{Acknowledgments}
+The author thanks \textbf{Google Gemini Neon} for computational assistance in exploring the spatial realization space, refining the integer witness, and structuring the Lean~4 formalization and independent verification pipeline.
+
+\begin{thebibliography}{9}
+
+\bibitem{BELT2020}
+E.~Bartzos, I.~Z.~Emiris, J.~Legersk\'y, and E.~Tsigaridas,
+\emph{On the maximal number of real embeddings of spatial minimally rigid graphs},
+in Proc.\ ISSAC 2020, ACM, pp.~55--62, 2020.
+
+\bibitem{Dietmaier1998}
+P.~Dietmaier,
+\emph{The Stewart--Gough platform of general geometry can have 40 real postures},
+in Advances in Robot Kinematics: Analysis and Control, Springer, pp.~7--16, 1998.
+
+\bibitem{GKT2020}
+G.~Grasegger, C.~Koutschan, and E.~Tsigaridas,
+\emph{Lower bounds on the number of realizations of rigid graphs},
+Experimental Mathematics \textbf{29}(2):125--136, 2020.
+
+\bibitem{Grasegger2025}
+G.~Grasegger,
+\emph{Bounds on the number of realizations of rigid graphs},
+arXiv:2406.03890 / Survey updates, 2025.
+
+\bibitem{BesevicG160}
+I.~Besevic,
+\emph{288 real embeddings of $G_{160}$ in $\mathbb{R}^3$ and a formally verified $\Omega(2.70192^{|V|})$ lower bound},
+GitHub repository \texttt{ivan-fr/spatial-g160-records}, Zenodo DOI: \href{https://doi.org/10.5281/zenodo.24747112}{10.5281/zenodo.24747112}, 2026.
+
+\bibitem{BesevicG1664v1}
+I.~Besevic,
+\emph{780 real embeddings of $G_{1664}$ in $\mathbb{R}^3$ and a formally verified $\Omega(2.70298^{|V|})$ lower bound},
+GitHub repository \texttt{ivan-fr/spatial-g1664-records}, Zenodo DOI: \href{https://doi.org/10.5281/zenodo.24760365}{10.5281/zenodo.24760365}, 2026.
+
+\end{thebibliography}
+
+\end{document}

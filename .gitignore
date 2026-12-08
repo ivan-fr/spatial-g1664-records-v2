@@ -1,0 +1,29 @@
+# Lean build artifacts
+lean/.lake/
+*.olean
+*.ilean
+*.c
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+
+# Never track local discovery or private tooling directories
+rust/
+engine/
+private/
+search/
+scratch/
+target/

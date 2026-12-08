@@ -1,0 +1,11 @@
+name = "SpatialG1664V2"
+version = "0.2.0"
+defaultTargets = ["SpatialG1664V2"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SpatialG1664V2"
